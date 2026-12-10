@@ -65,6 +65,8 @@ public class EscapeRoom
     boolean play = true;
     while (play)
     {
+		in.getLine();
+		
       /* TODO: get all the commands working */
 	  /* Your code here */
     
