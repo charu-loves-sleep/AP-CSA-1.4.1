@@ -18,6 +18,7 @@ public class EscapeRoom
       // describe the game with brief welcome message
       // determine the size (length and width) a player must move to stay within the grid markings
       // Allow game commands:
+       
       //    right, left, up, down: if you try to go off grid or bump into wall, score decreases
       //    jump over 1 space: you cannot jump over walls
       //    if you land on a trap, spring a trap to increase score: you must first check if there is a trap, if none exists, penalty
@@ -66,6 +67,23 @@ public class EscapeRoom
     while (play)
     {
       /* TODO: get all the commands working */
+  //move commands: moves player in a direction based on input
+      String move = in.nextLine();
+      if (move.equals("right" )|| move.equals("r")) {
+        px = m ;
+      } 
+      else if (move.equals("left" )|| move.equals("l")) { 
+        px = -m ;
+      }
+      else if (move.equals("up" )|| move.equals("u")) { 
+        py = m;
+      }
+      else if (move.equals("down" )|| move.equals("d")) {
+        py = -m; 
+      }
+      else if (move.equals("jump" )|| move.equals("jr")) {
+        px = 2*m;
+  }
 	  /* Your code here */
     
       
