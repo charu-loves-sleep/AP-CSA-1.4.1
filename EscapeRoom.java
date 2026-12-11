@@ -87,8 +87,14 @@ public class EscapeRoom
       else if (move.equals("jump" )|| move.equals("jr")) {
         game.movePlayer(0, 2*m);
         game.isTrap(0, 2*m);
-  }    
-      
+      } 
+      else if (move.equals("pickup")|| move.equals("p")){
+        game.pickupPrize();
+      }
+      else {
+        System.out.println("Invalid input!!!");
+      }   
+
     }
 
   
