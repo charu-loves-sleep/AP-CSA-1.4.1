@@ -52,8 +52,7 @@ public class EscapeRoom
     // size of move
     int m = 60; 
     // individual player moves
-    int px = 0;
-    int py = 0; 
+
     
     int score = 0;
 
@@ -78,18 +77,17 @@ public class EscapeRoom
         game.isTrap(-m, 0);
       }
       else if (move.equals("up" )|| move.equals("u")) { 
-        game.movePlayer(0, m);
-        game.isTrap(0, m);
-      }
-      else if (move.equals("down" )|| move.equals("d")) {
         game.movePlayer(0, -m);
         game.isTrap(0, -m);
       }
+      else if (move.equals("down" )|| move.equals("d")) {
+        game.movePlayer(0, m);
+        game.isTrap(0, m);
+      }
       else if (move.equals("jump" )|| move.equals("jr")) {
-        px = 2*m;
-  }
-	  /* Your code here */
-    
+        game.movePlayer(0, 2*m);
+        game.isTrap(0, 2*m);
+  }    
       
     }
 
