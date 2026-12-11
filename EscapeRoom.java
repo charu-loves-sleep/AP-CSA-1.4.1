@@ -68,18 +68,22 @@ public class EscapeRoom
     {
       /* TODO: get all the commands working */
   //move commands: moves player in a direction based on input
-      String move = in.nextLine();
+      String move = UserInput.getLine();
       if (move.equals("right" )|| move.equals("r")) {
-        px = m ;
+        game.movePlayer(m, 0);
+        game.isTrap(m, 0);
       } 
       else if (move.equals("left" )|| move.equals("l")) { 
-        px = -m ;
+        game.movePlayer(-m, 0);
+        game.isTrap(-m, 0);
       }
       else if (move.equals("up" )|| move.equals("u")) { 
-        py = m;
+        game.movePlayer(0, m);
+        game.isTrap(0, m);
       }
       else if (move.equals("down" )|| move.equals("d")) {
-        py = -m; 
+        game.movePlayer(0, -m);
+        game.isTrap(0, -m);
       }
       else if (move.equals("jump" )|| move.equals("jr")) {
         px = 2*m;
@@ -90,7 +94,7 @@ public class EscapeRoom
     }
 
   
-
+    in.close();
     score += game.endGame();
 
     System.out.println("score=" + score);
