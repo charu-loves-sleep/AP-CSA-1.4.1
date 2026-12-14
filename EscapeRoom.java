@@ -68,53 +68,92 @@ public class EscapeRoom
       /* TODO: get all the commands working */
   //move commands: moves player in a direction based on input
       String move = UserInput.getLine();
-      if (move.equals("right" )|| move.equals("r")) {
+      boolean moved = false;
+
+      if (move.equals("right") || move.equals("r")) {
         game.movePlayer(m, 0);
         game.isTrap(m, 0);
+        moved = true;
       } 
-      else if (move.equals("left" )|| move.equals("l")) { 
+      else if (move.equals("left") || move.equals("l")) { 
         game.movePlayer(-m, 0);
         game.isTrap(-m, 0);
+        moved = true;
       }
-      else if (move.equals("up" )|| move.equals("u")) { 
+      else if (move.equals("up") || move.equals("u")) { 
         game.movePlayer(0, -m);
         game.isTrap(0, -m);
+        moved = true;
       }
-      else if (move.equals("down" )|| move.equals("d")) {
+      else if (move.equals("down") || move.equals("d")) {
         game.movePlayer(0, m);
         game.isTrap(0, m);
+        moved = true;
       }
-      else if (move.equals("jump" )|| move.equals("jr")) {
+      else if (move.equals("jump") || move.equals("jr")) {
         game.movePlayer(2*m, 0);
         game.isTrap(2*m, 0);
+        moved = true;
       }
-      else if (move.equals("jumpleft" )|| move.equals("jl")) {
+      else if (move.equals("jumpleft") || move.equals("jl")) {
         game.movePlayer(-2*m, 0);
         game.isTrap(-2*m, 0);
+        moved = true;
       }
-      else if (move.equals("jumpup" )|| move.equals("ju")) {
+      else if (move.equals("jumpup") || move.equals("ju")) {
         game.movePlayer(0, -2*m);
         game.isTrap(0, -2*m);
+        moved = true;
       }
-      else if (move.equals("jumpdown" )|| move.equals("jd")) {
+      else if (move.equals("jumpdown") || move.equals("jd")) {
         game.movePlayer(0, 2*m);
         game.isTrap(0, 2*m);
+        moved = true;
       }
-      else if (move.equals("pickup" )|| move.equals("p")) {
-        score += game.pickupPrize();
+      else if (move.equals("pickup") || move.equals("p")) {
+        int prize = game.pickupPrize();
+        if (prize > 0) {
+          score += 2;
+        } else {
+          score -= 1;
+        }
+        if (score < 0) {
+          score = 0;
+        }
+        System.out.println("score=" + score);
       }
-      else if (move.equals("help") || move.equals("?")){
+      else if (move.equals("help") || move.equals("?")) {
         System.out.println("Valid commands: " + java.util.Arrays.toString(validCommands));
       }
-      else if (move.equals("quit" )|| move.equals("q")) {
+      else if (move.equals("quit") || move.equals("q")) {
         play = false;
       }
       else if (move.equals("replay")) {
         score += game.endGame();
+        if (score < 0) {
+          score = 0;
+        }
         game.createBoard();
+        System.out.println("score=" + score);
       }
-      
+
+      if (moved) {
+        score += 1;
+        if (score < 0) {
+          score = 0;
+        }
+        System.out.println("score=" + score);
+      }
     }
+
+    in.close();
+    score += game.endGame();
+    if (score < 0) {
+      score = 0;
+    }
+
+    System.out.println("score=" + score);
+    System.out.println("steps=" + game.getSteps());
 
   
     in.close();
