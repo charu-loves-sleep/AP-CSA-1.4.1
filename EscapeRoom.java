@@ -85,16 +85,35 @@ public class EscapeRoom
         game.isTrap(0, m);
       }
       else if (move.equals("jump" )|| move.equals("jr")) {
+        game.movePlayer(2*m, 0);
+        game.isTrap(2*m, 0);
+      }
+      else if (move.equals("jumpleft" )|| move.equals("jl")) {
+        game.movePlayer(-2*m, 0);
+        game.isTrap(-2*m, 0);
+      }
+      else if (move.equals("jumpup" )|| move.equals("ju")) {
+        game.movePlayer(0, -2*m);
+        game.isTrap(0, -2*m);
+      }
+      else if (move.equals("jumpdown" )|| move.equals("jd")) {
         game.movePlayer(0, 2*m);
         game.isTrap(0, 2*m);
-      } 
-      else if (move.equals("pickup")|| move.equals("p")){
-        game.pickupPrize();
       }
-      else {
-        System.out.println("Invalid input!!!");
-      }   
-
+      else if (move.equals("pickup" )|| move.equals("p")) {
+        score += game.pickUpPrize();
+      }
+      else if (move.equals("help" )|| move.equals("?")) {
+        System.out.println("Valid commands are: right, left, up, down, jump, pickup, help, quit");
+      }
+      else if (move.equals("quit" )|| move.equals("q")) {
+        play = false;
+      }
+      else if (move.equals("replay")) {
+        score += game.endGame();
+        game.createBoard();
+      }
+      
     }
 
   
