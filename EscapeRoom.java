@@ -103,8 +103,8 @@ public class EscapeRoom
       else if (move.equals("pickup" )|| move.equals("p")) {
         score += game.pickUpPrize();
       }
-      else if (move.equals("help" )|| move.equals("?")) {
-        System.out.println("Valid commands are: right, left, up, down, jump, pickup, help, quit");
+      else if (move.equals("help") || move.equals("?")){
+        System.out.println("Valid commands: " + java.util.Arrays.toString(validCommands));
       }
       else if (move.equals("quit" )|| move.equals("q")) {
         play = false;
