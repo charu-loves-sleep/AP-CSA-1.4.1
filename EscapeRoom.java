@@ -101,7 +101,7 @@ public class EscapeRoom
         game.isTrap(0, 2*m);
       }
       else if (move.equals("pickup" )|| move.equals("p")) {
-        score += game.pickUpPrize();
+        score += game.pickupPrize();
       }
       else if (move.equals("help") || move.equals("?")){
         System.out.println("Valid commands: " + java.util.Arrays.toString(validCommands));
