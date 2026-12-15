@@ -1,16 +1,16 @@
 /*
-* Problem 1: Escape Room
-* 
-* V1.0
-* 10/10/2019
-* Copyright(c) 2019 PLTW to present. All rights reserved
+- Problem 1: Escape Room
+- 
+- V1.0
+- 10/10/2019
+- Copyright(c) 2019 PLTW to present. All rights reserved
 */
 import java.util.Scanner;
 
 /**
- * Create an escape room game where the player must navigate
- * to the other side of the screen in the fewest steps, while
- * avoiding obstacles and collecting prizes.
+- Create an escape room game where the player must navigate
+- to the other side of the screen in the fewest steps, while
+- avoiding obstacles and collecting prizes.
  */
 public class EscapeRoom
 {
@@ -53,7 +53,7 @@ public class EscapeRoom
     int m = 60; 
     // individual player moves
     int px = 0;
-    int py = 0; 
+    int py = 0;
     
     int score = 0;
 
@@ -69,31 +69,129 @@ public class EscapeRoom
       /* TODO: get all the commands working */
   //move commands: moves player in a direction based on input
       String move = UserInput.getLine();
-      if (move.equals("right" )|| move.equals("r")) {
+      boolean moved = false;
+
+      if (move.equals("right") || move.equals("r")) {
         game.movePlayer(m, 0);
         game.isTrap(m, 0);
+        px += m;
+        moved = true;
       } 
-      else if (move.equals("left" )|| move.equals("l")) { 
+      else if (move.equals("left") || move.equals("l")) { 
         game.movePlayer(-m, 0);
         game.isTrap(-m, 0);
+        px -= m;
+        moved = true;
       }
-      else if (move.equals("up" )|| move.equals("u")) { 
-        game.movePlayer(0, m);
-        game.isTrap(0, m);
-      }
-      else if (move.equals("down" )|| move.equals("d")) {
+      else if (move.equals("up") || move.equals("u")) { 
         game.movePlayer(0, -m);
         game.isTrap(0, -m);
+        moved = true;
       }
-      else if (move.equals("jump" )|| move.equals("jr")) {
-        px = 2*m;
-  }
-	  /* Your code here */
-    
-      
+      else if (move.equals("down") || move.equals("d")) {
+        game.movePlayer(0, m);
+        game.isTrap(0, m);
+        moved = true;
+      }
+      else if (move.equals("jump") || move.equals("jr")) {
+        game.movePlayer(2*m, 0);
+        game.isTrap(2*m, 0);
+        px += 2*m;
+        moved = true;
+      }
+      else if (move.equals("jumpleft") || move.equals("jl")) {
+        game.movePlayer(-2*m, 0);
+        game.isTrap(-2*m, 0);
+        px -= 2*m;
+        moved = true;
+      }
+      else if (move.equals("jumpup") || move.equals("ju")) {
+        game.movePlayer(0, -2*m);
+        game.isTrap(0, -2*m);
+        moved = true;
+      }
+      else if (move.equals("jumpdown") || move.equals("jd")) {
+        game.movePlayer(0, 2*m);
+        game.isTrap(0, 2*m);
+        moved = true;
+      }
+      else if (move.equals("pickup") || move.equals("p")) {
+        int prize = game.pickupPrize();
+        if (prize > 0) {
+          score += 2;
+        } else {
+          score -= 1;
+        }
+        if (score < 0) {
+          score = 0;
+        }
+        System.out.println("score=" + score);
+      }
+      else if (move.equals("trap") || move.equals("t")) {
+        int trap = game.springTrap(px, py);
+        if (trap > 0) {
+          score += trap;
+        }
+        else {
+          score -= 1;
+        }
+        if (score < 0) {
+          score = 0;
+        }
+        System.out.println("score=" + score);
+      }
+      else if (move.equals("help") || move.equals("?")) {
+        System.out.println("Valid commands: " + java.util.Arrays.toString(validCommands));
+      }
+      else if (move.equals("quit") || move.equals("q")) {
+        play = false;
+      }
+      else if (move.equals("replay")) {
+        score += game.endGame();
+        if (score < 0) {
+          score = 0;
+        }
+        game.createBoard();
+        px = 0;
+        System.out.println("score=" + score);
+      }
+
+      if (moved) {
+        score += 1;
+        if (score < 0) {
+          score = 0;
+        }
+        System.out.println("score=" + score);
+
+        // 8 spaces * 60px per space = 480 pix
+        if (px >= 480) {
+          System.out.println("You reached the far right side! Game Over.");
+          System.out.println("Type 'replay' to play again or 'end' to quit:");
+          String choice = UserInput.getLine();
+
+          if (choice.equals("replay")) {
+            score += game.endGame();
+            if (score < 0) {
+              score = 0;
+            }
+            System.out.println("score=" + score);
+            System.out.println("steps=" + game.getSteps());
+            game.replay();
+            px = 0;
+          } 
+          else if (choice.equals("end")) {
+            play = false;
+          } 
+          else {
+            play = false;
+          }
+        }
+      }
+    }
+    if (score < 0) {
+      score = 0;
     }
 
-  
     in.close();
     score += game.endGame();
 
@@ -101,5 +199,3 @@ public class EscapeRoom
     System.out.println("steps=" + game.getSteps());
   }
 }
-
-        
