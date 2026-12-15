@@ -148,7 +148,7 @@ public class EscapeRoom
       }
 
       if (moved) {
-        score += 1;
+        score ++;
         if (score < 0) {
           score = 0;
         }
