@@ -146,14 +146,6 @@ public class EscapeRoom
       else if (move.equals("quit") || move.equals("q")) {
         play = false;
       }
-      else if (move.equals("replay")) {
-        if (score < 0) {
-          score = 0;
-        }
-        game.createBoard();
-        px = 0;
-        System.out.println("score=" + score);
-      }
 
       if (moved) {
         score += 1;
@@ -169,14 +161,16 @@ public class EscapeRoom
           String choice = UserInput.getLine();
 
           if (choice.equals("replay")) {
-            score += game.replay();
-            if (score < 0) {
-              score = 0;
-            }
+            game.replay();
+            score = 0;
             px = 0;
             py = 0;
-            System.out.println("score=" + score);
-           System.out.println("steps=" + game.getSteps());
+            if (score < 0) {
+              score = 0;
+          }
+          game.createBoard();
+          System.out.println("score=" + score);
+
           }
           else if (choice.equals("end")) {
             play = false;
