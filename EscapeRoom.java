@@ -147,7 +147,6 @@ public class EscapeRoom
         play = false;
       }
       else if (move.equals("replay")) {
-        score += game.endGame();
         if (score < 0) {
           score = 0;
         }
@@ -170,15 +169,15 @@ public class EscapeRoom
           String choice = UserInput.getLine();
 
           if (choice.equals("replay")) {
-            score += game.endGame();
+            score += game.replay();
             if (score < 0) {
               score = 0;
             }
-            System.out.println("score=" + score);
-            System.out.println("steps=" + game.getSteps());
-            game.replay();
             px = 0;
-          } 
+            py = 0;
+            System.out.println("score=" + score);
+           System.out.println("steps=" + game.getSteps());
+          }
           else if (choice.equals("end")) {
             play = false;
           } 
