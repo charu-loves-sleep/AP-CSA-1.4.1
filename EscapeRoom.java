@@ -71,51 +71,51 @@ public class EscapeRoom
       String move = UserInput.getLine();
       boolean moved = false;
 
-      if (move.equals("right") || move.equals("r")) {
+      if (move.equals("right") || move.equals("r")) { // moves score and player position to the right
         game.movePlayer(m, 0);
         game.isTrap(m, 0);
         px += m;
         moved = true;
       } 
-      else if (move.equals("left") || move.equals("l")) { 
+      else if (move.equals("left") || move.equals("l")) { // moves score and player position to the left
         game.movePlayer(-m, 0);
         game.isTrap(-m, 0);
         px -= m;
         moved = true;
       }
-      else if (move.equals("up") || move.equals("u")) { 
+      else if (move.equals("up") || move.equals("u")) { // moves score and player position up
         game.movePlayer(0, -m);
         game.isTrap(0, -m);
         moved = true;
       }
-      else if (move.equals("down") || move.equals("d")) {
+      else if (move.equals("down") || move.equals("d")) { // moves score and player position down
         game.movePlayer(0, m);
         game.isTrap(0, m);
         moved = true;
       }
-      else if (move.equals("jump") || move.equals("jr")) {
+      else if (move.equals("jump") || move.equals("jr")) { // moves score and player position to the right by 2 spaces
         game.movePlayer(2*m, 0);
         game.isTrap(2*m, 0);
         px += 2*m;
         moved = true;
       }
-      else if (move.equals("jumpleft") || move.equals("jl")) {
+      else if (move.equals("jumpleft") || move.equals("jl")) { // moves score and player position to the left by 2 spaces
         game.movePlayer(-2*m, 0);
         game.isTrap(-2*m, 0);
         px -= 2*m;
         moved = true;
       }
-      else if (move.equals("jumpup") || move.equals("ju")) {
+      else if (move.equals("jumpup") || move.equals("ju")) { // moves score and player position up by 2 spaces
         game.movePlayer(0, -2*m);
         game.isTrap(0, -2*m);
         moved = true;
       }
-      else if (move.equals("jumpdown") || move.equals("jd")) {
+      else if (move.equals("jumpdown") || move.equals("jd")) { // moves score and player position down by 2 spaces
         game.movePlayer(0, 2*m);
         game.isTrap(0, 2*m);
         moved = true;
       }
-      else if (move.equals("pickup") || move.equals("p")) {
+      else if (move.equals("pickup") || move.equals("p")) { // picks up prize if player is on a prize space, increases score by 2, decreases score by 1 if no prize
         int prize = game.pickupPrize();
         if (prize > 0) {
           score += 2;
@@ -127,7 +127,7 @@ public class EscapeRoom
         }
         System.out.println("score=" + score);
       }
-      else if (move.equals("trap") || move.equals("t")) {
+      else if (move.equals("trap") || move.equals("t")) { // springs trap if player is on a trap space, increases score by 1, decreases score by 1 if no trap
         int trap = game.springTrap(px, py);
         if (trap > 0) {
           score += trap;
@@ -140,55 +140,55 @@ public class EscapeRoom
         }
         System.out.println("score=" + score);
       }
-      else if (move.equals("help") || move.equals("?")) {
+      else if (move.equals("help") || move.equals("?")) { // displays all valid commands
         System.out.println("Valid commands: " + java.util.Arrays.toString(validCommands));
       }
-      else if (move.equals("quit") || move.equals("q")) {
+      else if (move.equals("quit") || move.equals("q")) { // ends the game
         play = false;
       }
 
-      if (moved) {
+      if (moved) { // if the player moved, increase score by 1, decrease score by 1 if score is less than 0
         score ++;
-        if (score < 0) {
+        if (score < 0) { // if score is less than 0, set score to 0
           score = 0;
         }
         System.out.println("score=" + score);
 
         // 8 spaces * 60px per space = 480 pix
-        if (px >= 480) {
+        if (px >= 480) { // if player reaches the far right side of the grid, end the game and ask if they want to replay or end
           System.out.println("You reached the far right side! Game Over.");
           System.out.println("Type 'replay' to play again or 'end' to quit:");
           String choice = UserInput.getLine();
 
-          if (choice.equals("replay")) {
+          if (choice.equals("replay")) { // if player chooses to replay, reset score and player position, create a new board, and display score
             game.replay();
             score = 0;
-            px = 0;
+            px = 0; // reset player position
             py = 0;
-            if (score < 0) {
+            if (score < 0) { // if score is less than 0, set score to 0
               score = 0;
           }
-          game.createBoard();
-          System.out.println("score=" + score);
+          game.createBoard(); // create a new board
+          System.out.println("score=" + score); // display score
 
           }
-          else if (choice.equals("end")) {
+          else if (choice.equals("end")) { // if player chooses to end, set play to false to exit the loop and end the game
             play = false;
           } 
-          else {
+          else { // if player enters an invalid command, set play to false to exit the loop and end the game
             play = false;
           }
         }
       }
     }
-    if (score < 0) {
+    if (score < 0) { // if score is less than 0, set score to 0
       score = 0;
     }
 
     in.close();
     score += game.endGame();
 
-    System.out.println("score=" + score);
-    System.out.println("steps=" + game.getSteps());
+    System.out.println("score=" + score); // display final score
+    System.out.println("steps=" + game.getSteps()); // display number of steps taken
   }
 }
