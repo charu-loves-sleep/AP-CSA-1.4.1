@@ -1,11 +1,13 @@
-Mehek/Charu work split:
-1. describe game w brief welcome msg
-2. determine size player must move
-3. allow right, left, up, down game commands
-4. jump over one space (can't be walls)
-5. if on trap, spring trap to increase score - penalty: no trap exists
-6. score increases if prize is picked up
-7. help command displays all possible command
-8. end is when far right wall is reached
-9. if game ended without reaching far right wall = penalty
-10. replay shows player steps and resets board
+Work Split
+
+Mehek:
+- Added jump and fixed errors with up/down movements
+- Implemented p/pickup to collect prizes
+- Updated score tracking and increments based on actions/input
+- Fixed help command array printing 
+
+Charu:
+- Set up initial player movement commands in EscapeRoom.java (right, left, up, down)
+- Gave the character ability to open traps on the board
+- Changed syntax to improve readability and added comments
+- Fixed bugs on replay statement
